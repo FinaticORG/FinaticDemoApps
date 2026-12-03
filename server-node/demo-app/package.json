@@ -27,7 +27,7 @@
     "@types/node": "^25.0.3",
     "rimraf": "^6.1.0",
     "tsconfig-paths": "^4.2.0",
-    "tsx": "^4.7.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.0.0"
   },
   "keywords": [
@@ -58,6 +58,6 @@
     "node-gyp": "12.4.0",
     "proxy-addr": "2.0.8",
     "tar": "7.5.22",
-    "undici": "6.29.0"
+    "undici": "6.29.1"
   }
 }

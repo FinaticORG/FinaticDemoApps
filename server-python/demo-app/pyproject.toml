@@ -24,12 +24,12 @@ classifiers = [
 ]
 
 dependencies = [
-    "fastapi>=0.139.2",
-    "uvicorn[standard]>=0.52.1",
+    "fastapi>=0.162.5",
+    "uvicorn[standard]>=0.54.0",
     "python-dotenv==1.2.2",
     "pydantic>=2.13.4",
     "python-multipart>=0.0.32",
-    "aiohttp>=3.13.3",
+    "aiohttp>=3.14.3",
     "httpx>=0.24.0",
     "rich>=13.0.0",
     "questionary>=2.1.1",

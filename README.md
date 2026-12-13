@@ -65,7 +65,7 @@ This README is the demo-app index. Fetch the rest before writing a full integrat
 - Client SDK README: [https://github.com/FinaticORG/FinaticClientSDK/blob/develop/README.md](https://github.com/FinaticORG/FinaticClientSDK/blob/develop/README.md)
 - Node SDK README: [https://github.com/FinaticORG/FinaticServerSDK-Node/blob/develop/README.md](https://github.com/FinaticORG/FinaticServerSDK-Node/blob/develop/README.md)
 - Python SDK README: [https://github.com/FinaticORG/FinaticServerSDK-Python/blob/develop/README.md](https://github.com/FinaticORG/FinaticServerSDK-Python/blob/develop/README.md)
-- Embed Connect: [https://github.com/FinaticORG/FinaticConnect/blob/develop/docs/embedding.md](https://github.com/FinaticORG/FinaticConnect/blob/develop/docs/embedding.md)
+- Embed Connect: [https://finatic.dev/docs/quick-start/portal-configuration](https://finatic.dev/docs/quick-start/portal-configuration)
 - API reference: [https://finatic.dev/docs/api-reference](https://finatic.dev/docs/api-reference)
 - OpenAPI: [https://finatic.dev/openapi.json](https://finatic.dev/openapi.json)
 - Agent index: [https://finatic.dev/llms.txt](https://finatic.dev/llms.txt)

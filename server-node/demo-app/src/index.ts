@@ -38,7 +38,7 @@ async function main() {
   const finatic = new FinaticServer(API_KEY, {
     baseUrl: API_URL,
     apiEnvironment: FINATIC_ENVIRONMENT as 'live' | 'sandbox',
-    logLevel: 'debug',
+    logLevel: 'info',
     structuredLogging: true,
   });
 
@@ -73,16 +73,16 @@ async function main() {
     { includeSyncStatus: true },
     { environment: FINATIC_ENVIRONMENT as 'live' | 'sandbox' },
   );
-  console.log('accounts', JSON.stringify(accountsResponse, null, 2));
-
   const accounts = accountsResponse.data ?? [];
+  // Log ids only: full account payloads carry balances and account numbers.
+  console.log('accounts loaded', { count: Array.isArray(accounts) ? accounts.length : 0 });
   const firstAccount = Array.isArray(accounts) ? accounts[0] : undefined;
   const accountId = firstAccount?.accountId || firstAccount?.id;
   if (accountId) {
-    const accountResponse = await finatic.v1.getAccount(String(accountId), {
+    await finatic.v1.getAccount(String(accountId), {
       environment: FINATIC_ENVIRONMENT as 'live' | 'sandbox',
     });
-    console.log('first account', JSON.stringify(accountResponse, null, 2));
+    console.log('first account loaded', { accountId: String(accountId) });
 
     const { offboardSelected } = await inquirer.prompt([
       {

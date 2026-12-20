@@ -41,8 +41,12 @@ uv run python demo_cli.py
 Webhook receiver sample:
 
 ```bash
-FINATIC_WEBHOOK_SECRET=replace-with-webhook-secret uv run uvicorn webhook_receiver:app --host 0.0.0.0 --port 8080
+FINATIC_WEBHOOK_SECRET=replace-with-webhook-secret uv run uvicorn webhook_receiver:app --host 127.0.0.1 --port 8080
 ```
+
+Finatic signs the raw body only and redelivers failed events unchanged, so a
+receiver must not reject events by age. Treat delivery as at-least-once and
+skip event ids you have already processed.
 
 ## Related Testing App
 

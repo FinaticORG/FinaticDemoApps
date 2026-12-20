@@ -80,7 +80,8 @@ function App() {
     try {
       const result = await listAccounts();
       setAccountResult(result);
-      console.log("Accounts loaded:", result);
+      // Log a count only: account payloads carry balances and account numbers.
+      console.log("Accounts loaded:", Array.isArray(result?.data) ? result.data.length : 0);
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : "Failed to load accounts";

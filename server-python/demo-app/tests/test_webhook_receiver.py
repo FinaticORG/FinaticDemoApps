@@ -142,3 +142,16 @@ uvicorn.run(app, fd=int(sys.argv[1]), log_level="warning")
         # A signal exit alone is not proof: require the ASGI lifespan marker.
         assert shutdown_marker.read_text() == "shutdown complete"
         assert process.returncode in (0, -signal.SIGTERM), output
+
+
+@pytest.mark.parametrize("body", [b"{not json", b"[1, 2]", b"\xff\xfe"])
+def test_bad_json_after_valid_signature_is_400(receiver, body):
+    signature = hmac.new(SECRET.encode(), body, hashlib.sha256).hexdigest()
+    client = TestClient(receiver.create_app(SECRET))
+    response = client.post(
+        "/webhooks/finatic",
+        content=body,
+        headers={"x-finatic-signature": f"sha256={signature}"},
+    )
+    assert response.status_code == 400
+    assert response.json()["detail"] == "invalid_json"

@@ -16,9 +16,8 @@
     "start": "node dist/index.js",
     "dev": "tsx --tsconfig tsconfig.json src/index.ts",
     "clean": "rimraf dist",
-    "api:build": "tsc",
-    "api:start": "node dist/api-server.js",
-    "api:dev": "tsx --tsconfig tsconfig.json src/api-server.ts"
+    "webhooks:dev": "tsx --tsconfig tsconfig.json src/webhook-server.ts",
+    "webhooks:start": "node dist/webhook-server.js"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",

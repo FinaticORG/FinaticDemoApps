@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Minimal Finatic webhook signature verifier for Python demos."""
+"""Minimal Finatic webhook signature verifier for Python demos.
+
+Replay and duplicates: the signature HMAC covers the raw body only, and Finatic
+redelivers failed events with their original payload. Do not reject events by
+age. Treat delivery as at-least-once: store each processed event id and skip
+ids you have already handled (idempotency).
+"""
 
 from __future__ import annotations
 
@@ -45,7 +51,13 @@ def create_app(secret: str | None = None) -> FastAPI:
         ):
             raise HTTPException(status_code=401, detail="invalid_signature")
 
-        event = json.loads(raw_body.decode("utf-8"))
+        try:
+            event = json.loads(raw_body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise HTTPException(status_code=400, detail="invalid_json") from error
+        if not isinstance(event, dict):
+            raise HTTPException(status_code=400, detail="invalid_json")
+        # Dedupe here on event["id"] / event["eventId"] before acting on the event.
         return {"received": True, "eventId": event.get("id") or event.get("eventId")}
 
     return app

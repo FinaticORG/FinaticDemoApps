@@ -26,18 +26,6 @@ except ImportError:
     print("rich package is required. Install with: uv pip install rich")
     sys.exit(1)
 
-sdk_root_dir = os.path.abspath(
-    os.path.join(
-        os.path.dirname(__file__),
-        "..",
-        "..",
-        "..",
-        "FinaticServerSDK-Python",
-    )
-)
-if sdk_root_dir not in sys.path:
-    sys.path.insert(0, sdk_root_dir)
-
 from finatic_server_python import FinaticServer
 
 API_URL = os.getenv("FINATIC_API_URL", "https://api.finatic.dev")
@@ -123,5 +111,10 @@ async def main() -> None:
     console.print(await finatic.v1.get_webhook_catalog())
 
 
-if __name__ == "__main__":
+def run() -> None:
+    """Console-script entry point (``finatic-demo``)."""
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    run()

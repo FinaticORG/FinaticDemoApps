@@ -28,38 +28,16 @@ jobs:
       - uses: actions/checkout@v7
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
 
-      - uses: actions/checkout@v7
-        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        with:
-          repository: FinaticORG/FinaticClientSDK
-          # Branch-ready dependency for FinaticAPI#821; return to develop after
-          # FinaticClientSDK#133 merges.
-          ref: 8c8c6bac4eeba46f47e5be4242d571f24e9843b7
-          path: sdks/FinaticClientSDK
-
       - uses: actions/setup-node@v7
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: |
-            client/demo-app/package-lock.json
-            sdks/FinaticClientSDK/package-lock.json
+          cache-dependency-path: client/demo-app/package-lock.json
 
-      - name: Build Client SDK
+      - name: Install dependencies (published @finatic/client)
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        working-directory: sdks/FinaticClientSDK
-        run: npm ci && npm run build
-
-      - name: Configure local SDK path
-        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        run: |
-          echo "@finatic/client:file:../../sdks/FinaticClientSDK" > .npmrc
-          npm install ../../sdks/FinaticClientSDK --legacy-peer-deps
-
-      - name: Install dependencies
-        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        run: npm install --legacy-peer-deps
+        run: npm ci
 
       - name: Build
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
@@ -74,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.10', '3.12']
+        python-version: ['3.11', '3.12']
     defaults:
       run:
         working-directory: server-python/demo-app
@@ -117,38 +95,16 @@ jobs:
       - uses: actions/checkout@v7
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
 
-      - uses: actions/checkout@v7
-        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        with:
-          repository: FinaticORG/FinaticServerSDK-Node
-          # Security-compatible Node 18+ dependency input for DemoApps#77.
-          # Keep this immutable until FinaticServerSDK-Node#224 is merged.
-          ref: 6e6ee1357018e5a3a7042eda73f6c5b8a5c57403
-          path: sdks/FinaticServerSDK-Node
-
       - uses: actions/setup-node@v7
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: |
-            server-node/demo-app/package-lock.json
-            sdks/FinaticServerSDK-Node/package-lock.json
 
-      - name: Build Server Node SDK
-        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        working-directory: sdks/FinaticServerSDK-Node
-        run: npm ci && npm run build
-
-      - name: Configure local SDK path
+      - name: Install dependencies (published @finatic/server-node)
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
         run: |
-          echo "@finatic/server-node:file:../../sdks/FinaticServerSDK-Node" > .npmrc
-          npm install ../../sdks/FinaticServerSDK-Node --legacy-peer-deps
-
-      - name: Install dependencies
-        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        run: npm install --legacy-peer-deps
+          corepack enable
+          yarn install --immutable
 
       - name: Build
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)

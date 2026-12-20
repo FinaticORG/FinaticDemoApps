@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@finatic/client": "file:../../../SDKs/Client/FinaticClientSDK",
+    "@finatic/client": "^1.5.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

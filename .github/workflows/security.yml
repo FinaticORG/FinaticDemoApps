@@ -44,7 +44,6 @@ jobs:
     with:
       strict: true
 
-  # Mirror client CI layout: file: deps need a sibling Client SDK checkout.
   licenses-npm:
     if: >-
       github.actor != 'dependabot[bot]' &&
@@ -57,27 +56,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v7
-        with:
-          repository: FinaticORG/FinaticClientSDK
-          ref: develop
-          path: sdks/FinaticClientSDK
-
       - uses: actions/setup-node@v7
         with:
           node-version: "20"
 
-      - name: Build Client SDK
-        working-directory: sdks/FinaticClientSDK
-        run: npm ci && npm run build
-
-      - name: Configure local SDK path
-        run: |
-          echo "@finatic/client:file:../../sdks/FinaticClientSDK" > .npmrc
-          npm install ../../sdks/FinaticClientSDK --legacy-peer-deps
-
-      - name: Install dependencies
-        run: npm install --legacy-peer-deps
+      - name: Install dependencies (published @finatic/client)
+        run: npm ci
 
       - name: License summary
         run: npx --yes license-checker --production --summary

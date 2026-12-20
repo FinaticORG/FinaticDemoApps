@@ -7,7 +7,7 @@ name = "finatic-server-sdk-python-demo"
 version = "1.0.0"
 description = "Demo application for Finatic Python Server SDK with API server"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Finatic", email = "support@finatic.dev" }]
 keywords = ["finatic", "trading", "api", "demo", "sdk"]
@@ -16,9 +16,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
@@ -33,13 +30,8 @@ dependencies = [
     "httpx>=0.24.0",
     "rich>=13.0.0",
     "questionary>=2.1.1",
-    # SDK dependencies (needed when importing SDK directly)
-    "aiohttp-retry>=2.8.0",
-    "cachetools>=5.3.0",
-    "python-dateutil>=2.8.0",
-    "structlog>=23.2.0",
-    "tenacity>=8.2.0",
-    "typing-extensions>=4.0.0",
+    # Published Finatic Server SDK (brings its own dependencies).
+    "finatic-server-python>=1.4.1",
     "urllib3>=2.6.0",
 ]
 
@@ -60,16 +52,14 @@ Repository = "https://github.com/FinaticORG/FinaticDemoApps"
 Issues = "https://github.com/FinaticORG/FinaticDemoApps/issues"
 
 [project.scripts]
-finatic-demo = "demo_cli:main"
-finatic-demo-cli = "demo_cli:main"
-finatic-api = "api_server:main"
+finatic-demo = "demo_cli:run"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src"]
+include = ["demo_cli.py", "webhook_receiver.py"]
 
 [tool.black]
 line-length = 88
-target-version = ['py38']
+target-version = ['py311']
 include = '\.pyi?$'
 extend-exclude = '''
 /(

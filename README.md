@@ -32,20 +32,14 @@ Identity terms:
 
 ## SDK versions
 
-Demo apps target **Finatic SDK v1.0.0** (`@finatic/client`, `@finatic/server-node`,
-`finatic-server-python`). Published installs use npm/PyPI `^1.0.0`.
+Each demo installs the published SDK from npm or PyPI, with no local checkout needed:
 
-When developing inside the Finatic orchestrator monorepo, install local SDK builds:
+- `client/demo-app`: `@finatic/client` `^1.5.1`
+- `server-node/demo-app`: `@finatic/server-node` `^1.4.1`
+- `server-python/demo-app`: `finatic-server-python>=1.4.1` (Python 3.11+)
 
-```bash
-# client/demo-app
-npm install @finatic/client@file:../../../SDKs/Client/FinaticClientSDK
-
-# server-node/demo-app
-npm install @finatic/server-node@file:../../../SDKs/Server/FinaticServerSDK-Node
-```
-
-CI and external clones resolve `^1.0.0` from npm/PyPI once packages are published.
+To try an unreleased SDK build, link it locally (for example `npm link`) and do
+not commit the resulting manifest or lockfile changes.
 
 ## Quick Start
 

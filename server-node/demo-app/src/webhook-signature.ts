@@ -1,6 +1,13 @@
 import crypto from 'node:crypto';
 import express from 'express';
 
+/*
+ * Replay and duplicates: the Finatic-Signature HMAC covers the raw body only,
+ * and Finatic redelivers failed events with their original payload. Do not
+ * reject events by age. Instead treat delivery as at-least-once: store each
+ * processed event id and skip ids you have already handled (idempotency).
+ */
+
 export function verifyFinaticWebhookSignature(params: {
   rawBody: Buffer | string;
   signatureHeader?: string;
@@ -43,7 +50,14 @@ export function createWebhookReceiver(secret = process.env.FINATIC_WEBHOOK_SECRE
         return;
       }
 
-      const event = JSON.parse(request.body.toString('utf8'));
+      let event: { id?: string; eventId?: string };
+      try {
+        event = JSON.parse(request.body.toString('utf8'));
+      } catch {
+        response.status(400).json({ error: 'invalid_json' });
+        return;
+      }
+      // Dedupe here on event.id / event.eventId before acting on the event.
       response.status(202).json({ received: true, eventId: event.id || event.eventId || null });
     }
   );

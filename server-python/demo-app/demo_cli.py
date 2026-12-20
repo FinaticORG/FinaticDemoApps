@@ -53,7 +53,7 @@ async def main() -> None:
         sdk_config={
             "base_url": API_URL,
             "environment": FINATIC_ENVIRONMENT,
-            "log_level": "debug",
+            "log_level": "info",
             "structured_logging": True,
         },
     )
@@ -85,14 +85,15 @@ async def main() -> None:
         return
 
     accounts_response = await finatic.v1.list_accounts()
-    console.print(accounts_response)
-
     accounts = accounts_response.get("data") or []
+    # Log ids only: full account payloads carry balances and account numbers.
+    console.print({"accountCount": len(accounts)})
     if accounts:
         first_account = accounts[0]
         account_id = first_account.get("accountId") or first_account.get("id")
         if account_id:
-            console.print(await finatic.v1.get_account(account_id))
+            await finatic.v1.get_account(account_id)
+            console.print({"loadedAccountId": account_id})
             if Confirm.ask(
                 "Offboard the broker connection selected by this account?",
                 default=False,

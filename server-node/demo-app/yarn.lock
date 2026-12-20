@@ -191,7 +191,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@finatic/server-node-demo@workspace:."
   dependencies:
-    "@finatic/server-node": "file:../../../SDKs/Server/FinaticServerSDK-Node"
+    "@finatic/server-node": "npm:^1.4.1"
     "@types/cors": "npm:^2.8.17"
     "@types/express": "npm:^5.0.5"
     "@types/inquirer": "npm:^9.0.0"
@@ -208,17 +208,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@finatic/server-node@file:../../../SDKs/Server/FinaticServerSDK-Node::locator=%40finatic%2Fserver-node-demo%40workspace%3A.":
-  version: 1.0.5
-  resolution: "@finatic/server-node@file:../../../SDKs/Server/FinaticServerSDK-Node#../../../SDKs/Server/FinaticServerSDK-Node::hash=76569b&locator=%40finatic%2Fserver-node-demo%40workspace%3A."
+"@finatic/server-node@npm:^1.4.1":
+  version: 1.4.1
+  resolution: "@finatic/server-node@npm:1.4.1"
   dependencies:
     axios: "npm:^1.18.1"
     node-cache: "npm:^5.1.2"
     pino: "npm:^9.14.0"
-    shell-quote: "npm:1.11.0"
+    shell-quote: "npm:1.12.0"
     uuid: "npm:^14.0.1"
     zod: "npm:^4.1.13"
-  checksum: 10c0/e8a842fa5ef5a2b8e886559bb9caa71589eaa10cb214f95b950526d11cc4fdda09cd4c0ac2d319607e500c1391b6f9ebdfebd2ab7c65e6ebd15aa61beba01c12
+  checksum: 10c0/d54fd042ed168fd96974dba12331c5965016a50e26af78a6ef25ed4d229c66288454578c2516cefdb0c4d4a4b1c86d942f8d94cce0694ceea13ab067a25c4907
   languageName: node
   linkType: hard
 
@@ -1825,10 +1825,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"shell-quote@npm:1.11.0":
-  version: 1.11.0
-  resolution: "shell-quote@npm:1.11.0"
-  checksum: 10c0/c6addefb2c40b3c6172c000306df5781b46ef05cd7ec31017bc600bacd3882f69f55351310fe023dcab692fee98a8062192071d9ab16f5bc9eba056a5b3a378f
+"shell-quote@npm:1.12.0":
+  version: 1.12.0
+  resolution: "shell-quote@npm:1.12.0"
+  checksum: 10c0/1605a4ed6a758bf13de7cb8197a4184d8015f7a4dbdcd6cd4a717d5b30b3ae7666300cc4ae7f3155cf80ace9739e9e82061ee5aa1a648f53f5fab31a220816d0
   languageName: node
   linkType: hard
 

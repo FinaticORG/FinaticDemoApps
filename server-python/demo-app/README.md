@@ -20,7 +20,7 @@ uv run --locked --extra dev pytest
 ```
 
 These tests use synthetic webhooks and a loopback Uvicorn server, without API
-keys or external Finatic services. CI runs them on Python 3.10 and 3.12.
+keys or external Finatic services. CI runs them on Python 3.11 and 3.12.
 
 ## Staging Override
 

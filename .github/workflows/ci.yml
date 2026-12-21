@@ -43,9 +43,9 @@ jobs:
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
         run: npm run build
 
-      - name: Test token mint boundary
+      - name: Test token mint boundary and SDK token flow (coverage gate)
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
-        run: npm test
+        run: npm run test:coverage
 
   server-python-demo:
     name: server-python/demo-app (${{ matrix.python-version }})
@@ -67,8 +67,8 @@ jobs:
         run: |
           uv lock --check
           uv sync --locked --extra dev
-      - name: Test webhook compatibility and Uvicorn lifecycle
-        run: uv run --locked --extra dev pytest
+      - name: Test webhook compatibility, Uvicorn lifecycle and CLI flow (coverage gate)
+        run: uv run --locked --extra dev pytest --cov
 
   dx-contracts:
     name: partner docs DX contracts
@@ -109,3 +109,7 @@ jobs:
       - name: Build
         if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
         run: npm run build
+
+      - name: Test webhook signature against conformance vectors (coverage gate)
+        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.event.pull_request.title, 'chore(release):') == false)
+        run: yarn test:coverage

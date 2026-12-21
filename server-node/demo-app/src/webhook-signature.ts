@@ -13,20 +13,26 @@ export function verifyFinaticWebhookSignature(params: {
   signatureHeader?: string;
   secret: string;
 }): boolean {
-  const signature = params.signatureHeader?.replace(/^sha256=/, '');
-  if (!signature) return false;
+  // During a secret rotation Finatic signs with both secrets and sends the
+  // signatures comma-separated ("sha256=<old>,sha256=<new>"); accept any match.
+  const signatures = (params.signatureHeader ?? '')
+    .split(',')
+    .map((part) => part.trim().replace(/^sha256=/, ''))
+    .filter(Boolean);
+  if (signatures.length === 0) return false;
 
-  const expected = crypto
+  const expectedBuffer = crypto
     .createHmac('sha256', params.secret)
     .update(params.rawBody)
-    .digest('hex');
-  const expectedBuffer = Buffer.from(expected, 'hex');
-  const actualBuffer = Buffer.from(signature, 'hex');
+    .digest();
 
-  return (
-    expectedBuffer.length === actualBuffer.length &&
-    crypto.timingSafeEqual(expectedBuffer, actualBuffer)
-  );
+  return signatures.some((signature) => {
+    const actualBuffer = Buffer.from(signature, 'hex');
+    return (
+      expectedBuffer.length === actualBuffer.length &&
+      crypto.timingSafeEqual(expectedBuffer, actualBuffer)
+    );
+  });
 }
 
 export function createWebhookReceiver(secret = process.env.FINATIC_WEBHOOK_SECRET || '') {

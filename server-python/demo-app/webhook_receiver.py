@@ -23,12 +23,18 @@ def verify_finatic_webhook_signature(
     signature_header: str | None,
     secret: str,
 ) -> bool:
-    signature = (signature_header or "").removeprefix("sha256=")
-    if not signature:
+    # During a secret rotation Finatic signs with both secrets and sends the
+    # signatures comma-separated ("sha256=<old>,sha256=<new>"); accept any match.
+    signatures = [
+        part.strip().removeprefix("sha256=")
+        for part in (signature_header or "").split(",")
+        if part.strip()
+    ]
+    if not signatures:
         return False
 
     expected = hmac.new(secret.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected, signature)
+    return any(hmac.compare_digest(expected, signature) for signature in signatures)
 
 
 def create_app(secret: str | None = None) -> FastAPI:

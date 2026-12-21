@@ -17,17 +17,21 @@
     "dev": "tsx --tsconfig tsconfig.json src/index.ts",
     "clean": "rimraf dist",
     "webhooks:dev": "tsx --tsconfig tsconfig.json src/webhook-server.ts",
-    "webhooks:start": "node dist/webhook-server.js"
+    "webhooks:start": "node dist/webhook-server.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.5",
     "@types/inquirer": "^9.0.0",
     "@types/node": "^25.0.3",
+    "@vitest/coverage-v8": "^4.0.18",
     "rimraf": "^6.1.4",
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.23.15",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "vitest": "^4.0.18"
   },
   "keywords": [
     "finatic",

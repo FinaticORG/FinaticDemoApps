@@ -155,3 +155,19 @@ def test_bad_json_after_valid_signature_is_400(receiver, body):
     )
     assert response.status_code == 400
     assert response.json()["detail"] == "invalid_json"
+
+
+def test_rotation_overlap_accepts_any_comma_separated_signature(receiver):
+    body, signature = signed_body({"id": "evt_rotation"})
+    header = f"sha256={'0' * 64},sha256={signature}"
+    with TestClient(receiver.create_app(SECRET)) as client:
+        ok = client.post(
+            "/webhooks/finatic", content=body, headers={"X-Finatic-Signature": header}
+        )
+        bad = client.post(
+            "/webhooks/finatic",
+            content=body,
+            headers={"X-Finatic-Signature": f"sha256={'0' * 64},sha256={'1' * 64}"},
+        )
+    assert ok.status_code == 200
+    assert bad.status_code == 401

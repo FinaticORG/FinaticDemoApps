@@ -30,6 +30,6 @@ CI (`.github/workflows/ci.yml`) enforces a coverage floor per demo; each floor s
 |---|---|---|
 | `client/demo-app` | `npm run test:coverage` (vitest v8; `src/`, App.tsx untested) | stmts 42, branches 34, funcs 51, lines 43 (`vitest.config.ts`) |
 | `server-python/demo-app` | `uv run --locked --extra dev pytest --cov` | 88% total incl. branches (`[tool.coverage.report] fail_under`) |
-| `server-node/demo-app` | `yarn test:coverage` (vitest v8, `webhook-signature.ts`) | stmts/lines/funcs 90, branches 80 (`vitest.config.ts`) |
+| `server-node/demo-app` | `yarn test:coverage` (vitest v8, `webhook-signature.ts`) | stmts/lines/funcs 98, branches 92 (`vitest.config.ts`) |
 
 The Node webhook tests run the sender-generated vectors in `server-node/demo-app/tests/webhook-signature.vectors.json`, a byte-exact copy of `FinaticORG/.github` `sdk-conformance/webhook-signature.json`; re-copy it when the source changes. Both webhook verifiers accept the comma-separated `sha256=<a>,sha256=<b>` header Finatic sends while a webhook secret is being rotated.

@@ -8,7 +8,7 @@ export default defineConfig({
       include: ['src/webhook-signature.ts'],
       reporter: ['text', 'json-summary'],
       // Enforced floor (actual 100/94/100/100 on 2026-12-20).
-      thresholds: { lines: 90, statements: 90, functions: 90, branches: 80 },
+      thresholds: { lines: 98, statements: 98, functions: 98, branches: 92 },
     },
   },
 });

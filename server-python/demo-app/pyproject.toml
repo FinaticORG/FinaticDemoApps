@@ -31,7 +31,7 @@ dependencies = [
     "rich>=13.0.0",
     "questionary>=2.1.1",
     # Published Finatic Server SDK (brings its own dependencies).
-    "finatic-server-python>=1.4.1",
+    "finatic-server-python>=3.5.0",
     "urllib3>=2.6.0",
 ]
 

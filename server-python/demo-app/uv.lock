@@ -503,7 +503,7 @@ wheels = [
 
 [[package]]
 name = "finatic-server-python"
-version = "1.4.1"
+version = "3.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -516,9 +516,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6b/ad/f5281f25a0e489250d667e2ec1e27f7e916e18ad29b12a44330abac5788e/finatic_server_python-1.4.1.tar.gz", hash = "sha256:9aa7ba5331bcdced93d5feed226e53db0db3c004f82e1922dc5a20fead259cef", size = 542298, upload-time = "2026-12-15T17:18:26.929Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f5/24/050e03bacde4895f7c7c607ec0b01026567687598e2048557d9e7bbbf40b/finatic_server_python-3.6.0.tar.gz", hash = "sha256:c92ac0ab4bb8b0e8c10e5f3b9b2e46cf22362f1751a7fc8837a15210e5d57435", size = 669185, upload-time = "2026-12-29T11:35:33.311Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/cb/b90ad4ab1fe6cfbdc6ada711f75ac3b24c1f5012bf0e4954b07e71fad4a6/finatic_server_python-1.4.1-py3-none-any.whl", hash = "sha256:4f63b1cc762d25162617de85a54a7431ca9463567bf5729a40dc4dc60bde29f2", size = 934625, upload-time = "2026-12-15T17:18:25.464Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/ee/e7a261cbf071b49e9c5155c8de75f2e0d0134a31f0c720c969bc3312df4d/finatic_server_python-3.6.0-py3-none-any.whl", hash = "sha256:2876f17b3e4920f916e9974dd08a6c9087e69e34a41e8d729b7168eb80a474fa", size = 482695, upload-time = "2026-12-29T11:35:31.673Z" },
 ]
 
 [[package]]
@@ -555,7 +555,7 @@ requires-dist = [
     { name = "aiohttp", specifier = ">=3.14.3" },
     { name = "black", marker = "extra == 'dev'", specifier = ">=26.5.1" },
     { name = "fastapi", specifier = ">=0.162.5" },
-    { name = "finatic-server-python", specifier = ">=1.4.1" },
+    { name = "finatic-server-python", specifier = ">=3.5.0" },
     { name = "flake8", marker = "extra == 'dev'", specifier = ">=6.0.0" },
     { name = "httpx", specifier = ">=0.24.0" },
     { name = "isort", marker = "extra == 'dev'", specifier = ">=5.12.0" },
